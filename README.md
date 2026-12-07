@@ -204,12 +204,15 @@ jobs:
 
 Auto-bumps `## Interface` versions in `.toc` files. Fetches `update_toc_versions.sh` at runtime, runs it against the checked-out repo, and creates a PR via `gh` CLI if any TOC files changed.
 
+The update commit and PR use `fix(toc): update WoW Interface versions`. The PR is labeled `C-Bug`, not `automated`, so generated GitHub notes do not filter it out. When the TOC PR lands on the addon's default branch, Release Please opens or updates its release PR with the change in the notes. A TOC-only update is a patch; it does not publish an addon until the release PR is merged. Existing open TOC PRs pick up the new title on the next updater run.
+
 **Inputs:**
 
 | Input | Default | Description |
 |-------|---------|-------------|
 | `flavors` | `"retail classic vanilla tbc forever"` | Space-separated list of game flavors |
 | `base-branch` | `"master"` | Base branch for the PR |
+| `scripts-ref` | `"main"` | Ref for updater scripts; match the workflow tag/SHA if pinning |
 
 No secrets required.
 
