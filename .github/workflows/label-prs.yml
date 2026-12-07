@@ -1,11 +1,12 @@
 name: Label PRs
 
-# pull_request_target so fork PRs get a token that can label them. The called
-# workflow never checks out PR code; it only reads the title.
+# Same-repo PRs are labeled on the event; forks are labeled on schedule.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, edited, reopened]
+  schedule:
+    - cron: "11 */4 * * *"
 
 permissions:
   pull-requests: write
