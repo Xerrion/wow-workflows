@@ -3,17 +3,13 @@ name: PR Labeler (reusable)
 on:
   workflow_call:
 
-    # Called from a pull_request_target workflow, the one deliberate exception to
-    # the pull_request rule: fork PRs only get a read-only token under pull_request
-    # and secrets are withheld, so they could not be labeled. This is safe only
-    # because the job never checks out or executes PR code. The title is read from
-    # the event payload and only reaches the shell as an environment variable,
-    # never as interpolated script text.
 permissions:
   pull-requests: write
 
 jobs:
   label:
+    # Reconcile forks from the scheduled default-branch run. Never check out PR code.
+    if: github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     name: Label from PR title
     runs-on: ubuntu-latest
     steps:
@@ -24,6 +20,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
           NUMBER: ${{ github.event.pull_request.number }}
           TITLE: ${{ github.event.pull_request.title }}
           OLD_TITLE: ${{ github.event.changes.title.from }}
@@ -43,6 +41,21 @@ jobs:
               *) echo "" ;;
             esac
           }
+
+          if [[ "$EVENT" == schedule ]]; then
+            # Query current PR metadata, never branch contents or artifacts.
+            # Only add a category when none exists; preserve hand-set labels.
+            prs=$(gh pr list --repo "$REPO" --base "$BASE_BRANCH" --state open --limit 100 --json number,title,labels,isCrossRepository)
+            while IFS= read -r pr; do
+              number=$(jq -er '.number | select(type == "number")' <<<"$pr")
+              title=$(jq -r '.title' <<<"$pr")
+              category=$(label_for "$title")
+              if [[ -n "$category" ]]; then
+                gh api -X POST "repos/$REPO/issues/$number/labels" -f "labels[]=$category" >/dev/null
+              fi
+            done < <(jq -c '.[] | select(.isCrossRepository and (any(.labels[]; .name | startswith("C-")) | not))' <<<"$prs")
+            exit 0
+          fi
 
           new=$(label_for "$TITLE")
           old=""

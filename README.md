@@ -178,7 +178,7 @@ Adds a category label to a PR from its conventional-commit title, so GitHub's ge
 | `refactor` | `C-Code-Quality` |
 | `docs`, `doc` | `C-Documentation` |
 
-Other prefixes (`ci`, `chore`, `test`, `style`, `build`, `revert`) get no label and fall under "Other Changes". It never adds a second `C-*` label when one is already set. When a title is edited, it only swaps the label the old title would have produced, so labels set by hand stay. The labels must exist in the repo (shared `C-*` set).
+Other prefixes (`ci`, `chore`, `test`, `style`, `build`, `revert`) get no label and fall under "Other Changes". It never adds a second `C-*` label when one is already set. For a same-repo title edit, it only swaps the category implied by the prior title. The labels must exist in the repo (shared `C-*` set).
 
 **Caller example:**
 
@@ -186,9 +186,11 @@ Other prefixes (`ci`, `chore`, `test`, `style`, `build`, `revert`) get no label 
 name: PR Labeler
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [master]
     types: [opened, edited, reopened]
+  schedule:
+    - cron: "17 */4 * * *"
 
 permissions:
   pull-requests: write
@@ -198,7 +200,7 @@ jobs:
     uses: Xerrion/wow-workflows/.github/workflows/pr-labeler.yml@main
 ```
 
-`pull_request_target` is the one deliberate exception to the `pull_request` rule: under `pull_request`, fork PRs get a read-only token and could not be labeled. It is safe here because the job never checks out PR code and only reads the title from the event payload.
+The `pull_request` event labels same-repo PRs. Fork PR tokens are read-only; the scheduled run uses the default branch and applies missing category labels to open fork PRs using only GitHub PR metadata. It never checks out contributor code, reads build artifacts, or changes existing fork labels. No Actions policy exception is needed.
 
 ### TOC Update (`toc-update.yml`)
 
