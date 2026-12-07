@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2 (2026-12-07)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### 🐛 Bug Fixes
+* fix(ci): label PRs without pull_request_target by @Xerrion in https://github.com/Xerrion/wow-workflows/pull/20
+### ⚙️ Other Changes
+* fix(toc): include compatibility updates in addon releases by @Xerrion in https://github.com/Xerrion/wow-workflows/pull/18
+
+
+**Full Changelog**: https://github.com/Xerrion/wow-workflows/compare/v1.0.1...v1.0.2
+
 ## 1.0.1 (2026-11-18)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
