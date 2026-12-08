@@ -329,6 +329,11 @@ update_toc_file() {
                 fi
                 ;;
             tbc)
+                # Standalone TBC addons can declare their version in the bare header.
+                # The updater only replaces a value that already belongs to TBC.
+                if update_toc_directive "$toc_file" "" "$TBC_VERSION" "tbc"; then
+                    file_changed=true
+                fi
                 if update_toc_directive "$toc_file" "-BCC" "$TBC_VERSION" "tbc"; then
                     file_changed=true
                 fi
@@ -486,6 +491,7 @@ main() {
                     grep -q "^## Interface-Classic: " "$toc_file" 2>/dev/null && has_directives=true || true
                     ;;
                 tbc)
+                    grep -q "^## Interface: " "$toc_file" 2>/dev/null && has_directives=true || true
                     grep -q "^## Interface-BCC: " "$toc_file" 2>/dev/null && has_directives=true || true
                     grep -q "^## Interface-TBC: " "$toc_file" 2>/dev/null && has_directives=true || true
                     ;;
