@@ -8,6 +8,12 @@ on:
         required: false
         type: boolean
         default: false
+      harness-ref:
+        description: "Ref of Xerrion/wow-workflows to check out the shared test harness
+          (testing/) from"
+        required: false
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -46,10 +52,20 @@ jobs:
           echo "::error::Callers must trigger on pull_request. Under pull_request_target a bare checkout lints the base branch, not the PR."
           exit 1
       - uses: actions/checkout@v7
+      - name: Check out shared test harness
+        uses: actions/checkout@v7
+        with:
+          repository: Xerrion/wow-workflows
+          ref: ${{ inputs.harness-ref }}
+          path: .wow-workflows
+          sparse-checkout: testing
+          persist-credentials: false
       - uses: leafo/gh-actions-lua@v13
         with:
           luaVersion: "5.1"
       - uses: leafo/gh-actions-luarocks@v6
       - run: luarocks install busted
       - name: Run tests
+        env:
+          WOW_TESTING: ${{ github.workspace }}/.wow-workflows/testing
         run: busted --verbose

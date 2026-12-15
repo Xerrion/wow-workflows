@@ -1,0 +1,12 @@
+-- Self-tests for the shared harness. Run with `busted` from this directory.
+return {
+    _all = {
+        lua = "lua",
+        lpath = "./?.lua",
+    },
+    default = {
+        ROOT = { "spec" },
+        pattern = "_spec",
+        verbose = true,
+    },
+}
