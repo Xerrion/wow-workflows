@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3 (2026-12-08)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### 🐛 Bug Fixes
+* fix(toc): update bare TBC interface versions by @Xerrion in https://github.com/Xerrion/wow-workflows/pull/21
+
+
+**Full Changelog**: https://github.com/Xerrion/wow-workflows/compare/v1.0.2...v1.0.3
+
 ## 1.0.2 (2026-12-07)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
