@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-16)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+
+
+**Full Changelog**: https://github.com/Xerrion/wow-workflows/compare/v1.0.3...v1.1.0
+
 ## 1.0.3 (2026-12-08)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
